@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>Orebound — Card Packs</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Orebound home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>OREBOUND</span>
+        </a>
+        <div class="topbar-right">
+          <span class="collection-summary"><span aria-hidden="true">◈</span> <b id="unique-count">0</b> / <span id="total-count">0</span> discovered</span>
+          <div class="wallet" aria-label="Coin balance">
+            <img src="src/Coin.png" alt="">
+            <span id="coin-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE MINER'S GUILD</p>
+            <h1>Every pack<br>holds a <span>discovery.</span></h1>
+            <p class="hero-description">Crack open a fresh haul of ores. Collect the whole catalog, from humble stone to the impossible.</p>
+            <div class="hero-meta">
+              <span><span class="status-dot"></span> 5 cards per pack</span>
+              <span class="meta-divider"></span>
+              <span>Odds favor the curious</span>
+            </div>
+          </div>
+
+          <div class="pack-stage" aria-label="Orebound booster pack">
+            <div class="stage-orbit orbit-one"></div>
+            <div class="stage-orbit orbit-two"></div>
+            <div class="stage-glow"></div>
+            <div class="spark spark-one">✦</div>
+            <div class="spark spark-two">✧</div>
+            <div class="spark spark-three">✦</div>
+            <div class="booster-pack">
+              <div class="pack-top"><span>OREBOUND</span><span>VOL. 01</span></div>
+              <div class="pack-art">
+                <div class="pack-gem gem-back"></div>
+                <div class="pack-gem gem-front"></div>
+                <div class="pack-gem gem-small"></div>
+              </div>
+              <div class="pack-title">DEEP<br>EARTH</div>
+              <div class="pack-bottom"><span>MINERAL COLLECTION</span><span>✦ ✦ ✦</span></div>
+              <div class="pack-seal">OB</div>
+            </div>
+            <div class="pack-shadow"></div>
+          </div>
+        </section>
+
+        <section class="open-panel" aria-label="Open a pack">
+          <div class="open-panel-copy">
+            <div class="open-title">Ready to dig?</div>
+            <div class="open-subtitle">A new set of five ores, every time.</div>
+          </div>
+          <button class="open-button" id="open-pack" type="button">
+            <span>Open a pack</span>
+            <span class="button-cost"><img src="src/Coin.png" alt=""> <b>100</b></span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="open-message" id="open-message" aria-live="polite"></p>
+        </section>
+
+        <section class="collection-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> YOUR FIELD NOTES</p>
+              <h2>Ore collection <span id="collection-total">(0)</span></h2>
+            </div>
+            <div class="sort-label"><span class="status-dot"></span> Sorted by rarity</div>
+          </div>
+          <div class="collection-grid" id="collection-grid" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>OREBOUND <span class="footer-dot">·</span> A LITTLE LUCK GOES A LONG WAY</span>
+        <button id="reset-game" class="reset-button" type="button">Reset progress</button>
+      </footer>
+    </div>
+
+    <dialog class="reveal-dialog" id="reveal-dialog" aria-labelledby="reveal-title">
+      <div class="dialog-inner">
+        <button class="dialog-close" id="close-reveal" type="button" aria-label="Close card reveal">×</button>
+        <p class="eyebrow"><span class="eyebrow-line"></span> FRESH FROM THE MINE</p>
+        <h2 id="reveal-title">Look what you found.</h2>
+        <p class="reveal-caption">Your latest five-card haul</p>
+        <div class="reveal-grid" id="reveal-grid"></div>
+        <button class="continue-button" id="continue-button" type="button">Add to collection <span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
